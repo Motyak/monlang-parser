@@ -70,7 +70,7 @@ MayFail<Expression_> buildExpression(const Term& term) {
     for (size_t i = 1; i < term_.words.size(); i += 2) {
         auto optr_found = false;
 
-        for (auto [operators, _]: PRECEDENCE_TABLE) {
+        for (const auto& [operators, _]: PRECEDENCE_TABLE) {
             unless (std::holds_alternative<Atom*>(term_.words[i])) {
                 auto error = ERR(162);
                 SET_NTH_WORD_ERR_OFFSET(error, /*nth*/2);

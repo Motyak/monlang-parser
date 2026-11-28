@@ -308,7 +308,7 @@ void PrintLV2::operator()(MayFail_<StructDefinition>* structdef) {
             outputLine("-> field #", INT2CSTR(i++), " (empty)");
             continue;
         }
-        auto [type, name] = *field_.pair;
+        const auto& [type, name] = *field_.pair;
 
         if (type.name == "") { // we assume that empty name means stub
             outputLine("~> field #", INT2CSTR(i++));
@@ -368,7 +368,7 @@ void PrintLV2::operator()(MayFail_<EnumDefinition>* enumdef) {
             outputLine("-> enum value #", INT2CSTR(i++), " (empty)");
             continue;
         }
-        auto [enumerator, enumerate] = *enumValue_.pair;
+        const auto& [enumerator, enumerate] = *enumValue_.pair;
 
         outputLine(enumValue.has_error()?
                 "~> enum value #" : "-> enum value #", INT2CSTR(i++));
@@ -919,7 +919,7 @@ void PrintLV2::operator()(MayFail_<MapLiteral>* mapLiteral) {
             outputLine("-> argument #", INT2CSTR(++i), " (empty)");
             continue;
         }
-        auto [key, value] = *arg.val.pair;
+        const auto& [key, value] = *arg.val.pair;
 
         output(
             (key.has_error() || value.has_error())? "~> " : "-> "

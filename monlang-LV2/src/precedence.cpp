@@ -396,7 +396,7 @@ void fixPrecedence(Term& term) {
         return; // nothing to do
     }
 
-    for (auto [optrs, assoc]: PRECEDENCE_TABLE) {
+    for (const auto& [optrs, assoc]: PRECEDENCE_TABLE) {
         auto direction = assoc == LEFT_ASSOCIATIVE? ITERATE_LEFT_TO_RIGHT : ITERATE_RIGHT_TO_LEFT;
         while (term.words.size() > 3
                 && UINT(-1) != parenthesizeFirstEncounteredOp(&term, optrs, direction)) {

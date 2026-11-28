@@ -87,7 +87,7 @@ MayFail<MayFail_<Accumulation>> consumeAccumulation(LV1::Program& prog) {
     auto optr = Symbol{atom.value.substr(0, atom.value.size() - 1)};
     optr._tokenLen = atom._tokenLen;
     auto optr_found = false;
-    for (auto [operators, _]: PRECEDENCE_TABLE) {
+    for (const auto& [operators, _]: PRECEDENCE_TABLE) {
         if (vec_contains(operators, optr.name)) {
             optr_found = true;
             break;
