@@ -6,7 +6,11 @@
 
 // must be defined in main.cpp / entrypoint..
 // .. where the arena is instanciated
-void* arena_alloc(size_t size, size_t alignment);
+// (but will give a default definition here)
+__attribute__((weak, noinline))
+void* arena_alloc(size_t size, size_t alignment) {
+    return ::operator new(size, std::align_val_t{alignment});
+}
 
 template<typename T, typename... Args>
 inline __attribute__((always_inline))
@@ -39,8 +43,8 @@ T* operator*(__new_dummy, T&& x) {
 #define move_to_heap(x) move_to_heap(std::move(x))
 template <typename T>
 inline __attribute__((always_inline))
-T* (move_to_heap)(T&& x) {
-    return alloc<T>(std::forward<T>(x));
+std::remove_cvref_t<T>* (move_to_heap)(T&& x) {
+    return alloc<std::remove_cvref_t<T>>(std::forward<T>(x));
 }
 
 #endif // MEM_UTILS_H

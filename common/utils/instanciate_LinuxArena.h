@@ -44,7 +44,9 @@ class LinuxArena {
         unless (this->base_ptr != MAP_FAILED) return;
         munmap(this->base_ptr, this->capacity);
     }
-} __attribute__((init_priority(999))) __arena__; // only used for debugging
+};
+__attribute__((init_priority(999)))
+LinuxArena __arena__; // name only useful in debugging
 
 } // end of anonymous namespace
 
