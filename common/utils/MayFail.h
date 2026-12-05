@@ -10,16 +10,25 @@
 #include <variant>
 #include <map>
 #include <any>
+#include <utility> // std::move
 
 #define MAYFAIL_CHECK(err) \
     if (err) { \
         throw std::runtime_error("bad MayFail access (" + err.value().fmt + ")"); \
     }
 
-template <typename T>
-T* MF__move_to_heap(T obj) {
-    return new T(std::move(obj));
-}
+#if __has_include(<utils/mem-utils.h>)
+    #include <utils/mem-utils.h>
+    template <typename T>
+    T* MF__copy_to_heap(T obj) {
+        return alloc<T>(std::move(obj));
+    }
+#else
+    template <typename T>
+    T* MF__copy_to_heap(T obj) {
+        return new T(std::move(obj));
+    }
+#endif
 
 struct Error {
     int code;
@@ -131,7 +140,7 @@ MayFail<R> mayfail_cast(const std::variant<Targs...>& inputMayfailVariant) {
 
 template <typename R, typename T>
 MayFail<R> mayfail_convert(const MayFail<T>& inputMayfail) {
-    return MayFail(R(MF__move_to_heap(inputMayfail.val)), inputMayfail.err);
+    return MayFail(R(MF__copy_to_heap(inputMayfail.val)), inputMayfail.err);
 }
 
 #endif // MAYFAIL_H

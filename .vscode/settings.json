@@ -17,7 +17,7 @@
         "montree/include/monlang-LV2": true,
 
         /* we only want common/utils */
-        "**/include/utils": true,
+        "**/include/utils": true, // COMMENT FOR DEBUGGING LV1 UTILS HEADERS
 
         "monlang-LV1/lib/*": true, // monlang-LV1 dependencies
         "monlang-LV2/lib/*": true, // monlang-LV2 dependencies

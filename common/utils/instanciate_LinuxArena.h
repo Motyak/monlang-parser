@@ -2,6 +2,8 @@
 MAY ONLY BE INCLUDED IN MAIN.CPP / ENTRYPOINT
 
 ..in order for <mem-utils.h> alloc() to be used from individual cpp files
+
+MUST BE INCLUDED BEFORE ANYTHING ELSE
 */
 
 #ifndef INSTANCIATE_LINUX_ARENA_H

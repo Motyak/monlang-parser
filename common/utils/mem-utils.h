@@ -6,11 +6,15 @@
 
 // must be defined in main.cpp / entrypoint..
 // .. where the arena is instanciated
-// (but will give a default definition here)
-__attribute__((weak, noinline))
-void* arena_alloc(size_t size, size_t alignment) {
-    return ::operator new(size, std::align_val_t{alignment});
-}
+// (but will give an overridable default definition below)
+void* arena_alloc(size_t size, size_t alignment);
+
+#ifndef INSTANCIATE_LINUX_ARENA_H
+    __attribute__((weak, noinline))
+    void* arena_alloc(size_t size, size_t alignment) {
+        return ::operator new(size, std::align_val_t{alignment});
+    }
+#endif
 
 template<typename T, typename... Args>
 inline __attribute__((always_inline))
