@@ -1,13 +1,19 @@
-/*
-Require the main.cpp / entrypoint to include <LinuxArena_instanciate.h>
-in order to instanciate the arena used for dynamic memory allocation
-as well as the alloc() function
-*/
-
 #ifndef MEM_UTILS_H
 #define MEM_UTILS_H
 
-extern LinuxArena g_arena;
+#include <cstddef>
+#include <utility> // std::move
+
+// must be defined in main.cpp / entrypoint..
+// .. where the arena is instanciated
+void* arena_alloc(size_t size, size_t alignment);
+
+template<typename T, typename... Args>
+inline __attribute__((always_inline))
+T* alloc(Args&&... args) {
+    void* ptr = arena_alloc(sizeof(T), alignof(T));
+    return ::new (ptr) T(std::forward<Args>(args)...); // placement new
+}
 
 /*
 new_ ne sera utilisé qu'avec des rvalue reference (valeur temp)
@@ -23,7 +29,7 @@ struct __new_dummy {};
 #define new_ __new_dummy{} *
 
 template <class T>
-[[nodiscard]] inline __attribute__((always_inline))
+inline __attribute__((always_inline))
 T* operator*(__new_dummy, T&& x) {
     return alloc<T>(std::forward<T>(x));
 }
@@ -32,7 +38,8 @@ T* operator*(__new_dummy, T&& x) {
 
 #define move_to_heap(x) move_to_heap(std::move(x))
 template <typename T>
-T* (move_to_heap)(T&& obj) {
+inline __attribute__((always_inline))
+T* (move_to_heap)(T&& x) {
     return alloc<T>(std::forward<T>(x));
 }
 

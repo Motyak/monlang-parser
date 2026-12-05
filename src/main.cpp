@@ -24,6 +24,7 @@ using ParsingResult::Status::LV2_OK;
 
 static bool OUTPUT_MODE = false;
 static auto SRCNAME = env_get("SRCNAME");
+#include <utils/instanciate_LinuxArena.h>
 
 [[noreturn]] int repl_main(int argc, char* argv[]);
 int stdinput_main(int argc, char* argv[]);
