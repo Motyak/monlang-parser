@@ -9,7 +9,8 @@
 
 #include <monlang-LV1/ast/Program.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 template <>
@@ -18,7 +19,7 @@ struct MayFail_<Accumulation> {
     Symbol operator_;
     MayFail<Expression_> value;
 
-    std::string SEPARATOR(); // operator_ + SUFFIX
+    my::string SEPARATOR(); // operator_ + SUFFIX
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;

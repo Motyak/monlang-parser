@@ -5,7 +5,8 @@
 #ifndef TOKENS_H
 #define TOKENS_H
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstdint>
 #include <vector>
 
@@ -21,13 +22,13 @@ struct TokenPosition {
 };
 
 struct Token {
-    std::string name;
+    my::string name;
     TokenPosition start;
     TokenPosition end;
 
     bool is_malformed = false;
     TokenPosition err_start = {}; // only malformed token, not necessarily equal to start
-    std::string err_fmt = "";
+    my::string err_fmt = "";
 };
 
 class Tokens {

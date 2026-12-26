@@ -4,6 +4,7 @@
 #include <monlang-LV1/ast/Quotation.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 bool peekStrLiteral(const Word& word) {
     return std::holds_alternative<Quotation*>(word);
@@ -18,4 +19,4 @@ StrLiteral buildStrLiteral(const Word& word) {
     return strLiteral;
 }
 
-StrLiteral::StrLiteral(const std::string& str) : str(str){}
+StrLiteral::StrLiteral(const my::string& str) : str(str){}

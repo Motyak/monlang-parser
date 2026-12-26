@@ -5,6 +5,7 @@
 #include <utils/assert-utils.h>
 #include <utils/vec-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mystl/mystring.h>
 
 #include <string>
 #include <iostream>
@@ -29,7 +30,7 @@ enum LineType {
 struct Line {
     LineType type;
     int nestingLevel;
-    std::string value;
+    my::string value;
 };
 
 struct TreeInputStream {
@@ -37,11 +38,11 @@ struct TreeInputStream {
     int prev_nesting_level = 0;
     std::istringstream input;
 
-    TreeInputStream(const std::string& input) : prev_tab_size(-1), input(input){}
+    TreeInputStream(const my::string& input) : prev_tab_size(-1), input(input){}
 };
 
 Line consumeLine(TreeInputStream& tis) {
-    std::string line = "";
+    my::string line = "";
     int line_tab_size = 0;
     
     int c;
@@ -117,13 +118,13 @@ Line peekLine(TreeInputStream& tis) {
 
 #define ENTERING_BUILD_ROUTINE() auto& tis = *std::any_cast<TreeInputStream*>(this->tis)
 
-LV1AstBuilder::LV1AstBuilder(const std::string& input): 
+LV1AstBuilder::LV1AstBuilder(const my::string& input): 
         tis(std::any_cast<TreeInputStream*>(move_to_heap(TreeInputStream{input}))){}
 
 LV1::Ast LV1AstBuilder::buildAst() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<std::string>{
+    const auto CANDIDATES = std::vector<my::string>{
         "ProgramSentence",
         "ProgramWord",
         "Program", // position here matters because 'starts_with()'
@@ -135,7 +136,7 @@ LV1::Ast LV1AstBuilder::buildAst() {
     auto line_content = split(line.value, LINE_PREFIX).at(1);
     auto columns = split(line_content, ": ");
 
-    auto first_candidate_found = std::string("");
+    auto first_candidate_found = my::string("");
     for (auto column: columns) {
         for (auto candidate: CANDIDATES) {
             if (column.starts_with(candidate)) {
@@ -225,7 +226,7 @@ ProgramSentence LV1AstBuilder::buildProgramSentence() {
 ProgramWord LV1AstBuilder::buildProgramWord() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<std::string>{
+    const auto CANDIDATES = std::vector<my::string>{
         "Atom",
         "PostfixSquareBracketsGroup",
         "PostfixParenthesesGroup",
@@ -241,7 +242,7 @@ ProgramWord LV1AstBuilder::buildProgramWord() {
     auto line_content = split(line.value, LINE_PREFIX).at(1);
     auto columns = split(line_content, ": ");
 
-    auto first_candidate_found = std::string("");
+    auto first_candidate_found = my::string("");
     for (auto column: columns) {
         for (auto candidate: CANDIDATES) {
             if (column.starts_with(candidate)) {
@@ -346,7 +347,7 @@ Term LV1AstBuilder::buildTerm() {
 Word LV1AstBuilder::buildWord() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<std::string>{
+    const auto CANDIDATES = std::vector<my::string>{
         "Atom",
         "Quotation",
         "ParenthesesGroup",
@@ -363,7 +364,7 @@ Word LV1AstBuilder::buildWord() {
     auto line_content = split(line.value, LINE_PREFIX).at(1);
     auto columns = split(line_content, ": ");
 
-    auto first_candidate_found = std::string("");
+    auto first_candidate_found = my::string("");
     for (auto column: columns) {
         for (auto candidate: CANDIDATES) {
             if (column.starts_with(candidate)) {

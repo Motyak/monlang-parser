@@ -10,6 +10,7 @@
 #include <monlang-LV1/ast/token_len.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -33,7 +34,7 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string TypeDefinition::KEYWORD = "type";
+const my::string TypeDefinition::KEYWORD = "type";
 
 bool peekTypeDefinition(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

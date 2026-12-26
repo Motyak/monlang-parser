@@ -3,12 +3,13 @@
 #include <monlang-parser/ReconstructLV2Tokens.h>
 
 #include <utils/file-utils.h>
+#include <utils/mystl/mystring.h>
 
 using ParsingResult::Status::LV1_ERR;
 using ParsingResult::Status::LV2_ERR;
 using ParsingResult::Status::LV2_OK;
 
-static std::vector<size_t> calculateNewlinesPos(const std::string& input) {
+static std::vector<size_t> calculateNewlinesPos(const my::string& input) {
     std::vector<size_t> res;
     for (size_t i = 0; i < input.size(); ++i) {
         if (input[i] == NEWLINE) {
@@ -23,7 +24,7 @@ static std::vector<size_t> calculateNewlinesPos(const std::string& input) {
     position, along with their extra bytes count
 */
 static std::vector<std::pair<size_t, unsigned>>
-calculateUnicharBytesPos(const std::string& input) {
+calculateUnicharBytesPos(const my::string& input) {
     std::vector<std::pair<size_t, unsigned>> res;
     size_t pos = 0;
     unsigned count = 0;
@@ -47,7 +48,7 @@ calculateUnicharBytesPos(const std::string& input) {
 ParsingResult parse(const Source& text) {
     auto newlinesPos = calculateNewlinesPos(text);
     auto unicharBytesPos = calculateUnicharBytesPos(text);
-    auto iss = std::istringstream(text);
+    auto iss = std::istringstream((my::string)text);
 
     auto progLV1 = consumeProgram(iss);
     Tokens tokensLV1;
@@ -87,11 +88,11 @@ ParsingResult parse(const Source& text) {
     return res;
 }
 
-Source::Source(const std::string& text) : name("<str>"), text(text){}
+Source::Source(const my::string& text) : name("<str>"), text(text){}
 
-Source::Source(const std::string& name, const std::string& text) : name(name), text(text){}
+Source::Source(const my::string& name, const my::string& text) : name(name), text(text){}
 
-Source::operator std::string() const {
+Source::operator my::string() const {
     return text;
 }
 

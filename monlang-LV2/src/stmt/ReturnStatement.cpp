@@ -8,6 +8,7 @@
 #include <monlang-LV1/ast/token_len.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -32,7 +33,7 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string ReturnStatement::KEYWORD = "return";
+const my::string ReturnStatement::KEYWORD = "return";
 
 bool peekReturnStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

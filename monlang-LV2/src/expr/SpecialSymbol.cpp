@@ -4,6 +4,7 @@
 #include <monlang-LV1/ast/Atom.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -29,4 +30,4 @@ SpecialSymbol buildSpecialSymbol(const Word& word) {
     return specialSymbol;
 }
 
-SpecialSymbol::SpecialSymbol(const std::string& name) : name(name){}
+SpecialSymbol::SpecialSymbol(const my::string& name) : name(name){}

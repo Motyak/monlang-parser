@@ -7,13 +7,13 @@
 #include <monlang-LV2/Program.h>
 
 struct Source {
-    std::string name; // e.g.: `file.txt`, `<stdin>`, default is `<str>`
-    std::string text; // bytes
+    my::string name; // e.g.: `file.txt`, `<stdin>`, default is `<str>`
+    my::string text; // bytes
 
     Source() = default;
-    Source(const std::string& name, const std::string& text);
-    Source(const std::string& text); // default name: `<str>`
-    operator std::string() const; // returns text
+    Source(const my::string& name, const my::string& text);
+    Source(const my::string& text); // default name: `<str>`
+    operator my::string() const; // returns text
 };
 
 struct ParsingResult {

@@ -5,10 +5,11 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mem-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
-const std::string ContinueStatement::KEYWORD = "continue";
+const my::string ContinueStatement::KEYWORD = "continue";
 
 bool peekContinueStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

@@ -10,6 +10,7 @@
 #include <monlang-LV1/ast/token_len.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -44,7 +45,7 @@
     err_offset += sequenceLen(ProgramSentence::CONTINUATOR_SEQUENCE); \
     error._info["err_offset"] = err_offset; \
 
-const std::string StructDefinition::KEYWORD = "struct";
+const my::string StructDefinition::KEYWORD = "struct";
 
 bool peekStructDefinition(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

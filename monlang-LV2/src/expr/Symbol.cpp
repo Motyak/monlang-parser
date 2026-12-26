@@ -5,6 +5,7 @@
 #include <monlang-LV1/ast/Atom.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 /*
     in terms of performance, it's preferable to do:
@@ -35,4 +36,4 @@ Symbol buildSymbol(const Word& word) {
     return symbol;
 }
 
-Symbol::Symbol(const std::string& name) : name(name){}
+Symbol::Symbol(const my::string& name) : name(name){}

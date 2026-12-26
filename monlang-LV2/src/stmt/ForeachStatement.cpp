@@ -9,6 +9,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/stub-ctor.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -43,7 +44,7 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string ForeachStatement::KEYWORD = "foreach";
+const my::string ForeachStatement::KEYWORD = "foreach";
 
 bool peekForeachStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

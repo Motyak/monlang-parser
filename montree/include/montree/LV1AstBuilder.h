@@ -14,11 +14,13 @@
 #include <monlang-LV1/ast/Atom.h>
 #include <monlang-LV1/ast/Quotation.h>
 
+#include <utils/mystl/mystring.h>
+
 #include <any>
 
 class LV1AstBuilder {
   public:
-    explicit LV1AstBuilder(const std::string& input);
+    explicit LV1AstBuilder(const my::string& input);
 
     LV1::Ast buildAst();
 
@@ -41,7 +43,7 @@ class LV1AstBuilder {
     Quotation buildQuotation();
 
   private:
-    static constexpr std::string LINE_PREFIX = "-> ";
+    static constexpr my::string LINE_PREFIX = "-> ";
     std::any tis; // TreeInputStream*
 };
 

@@ -5,17 +5,18 @@
 #include <monlang-LV2/ast/expr/Symbol.h>
 #include <monlang-LV2/ast/Expression.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 struct Accumulation {
-    static const std::string SEPARATOR_SUFFIX;
+    static const my::string SEPARATOR_SUFFIX;
 
     Lvalue variable;
     Symbol operator_;
     Expression value;
 
-    std::string SEPARATOR(); // operator_ + SUFFIX
+    my::string SEPARATOR(); // operator_ + SUFFIX
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;

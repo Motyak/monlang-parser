@@ -10,6 +10,7 @@
 #include <utils/vec-utils.h>
 #include <utils/mem-utils.h>
 #include <utils/str-utils.h>
+#include <utils/mystl/mystring.h>
 
 #include <cstdint>
 
@@ -146,7 +147,7 @@ void parenthesize_optn(Term* term, Operator op) {
 #ifdef TEST_OPTR
 // g++ -D TEST_OPTR -o main.elf src/precedence.cpp lib/monlang-LV1/dist/monlang-LV1.a --std=c++23 -Wall -Wextra -Og -ggdb3 -I include
 
-Term Term_(std::string operation) {
+Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
     std::vector<Word> words;
     for (auto str: str_vec) {
@@ -184,7 +185,7 @@ int main()
 #ifdef TEST_OPND
 // g++ -D TEST_OPND -o main.elf src/precedence.cpp lib/monlang-LV1/dist/monlang-LV1.a --std=c++23 -Wall -Wextra -Og -ggdb3 -I include
 
-Term Term_(std::string operation) {
+Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
     std::vector<Word> words;
     for (auto token: str_vec) {
@@ -216,7 +217,7 @@ int main()
 #ifdef TEST_PREV_NEXT_OPTR
 // g++ -D TEST_PREV_NEXT_OPTR -o main.elf src/precedence.cpp lib/monlang-LV1/dist/monlang-LV1.a --std=c++23 -Wall -Wextra -Og -ggdb3 -I include
 
-Term Term_(std::string operation) {
+Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
     std::vector<Word> words;
     for (auto token: str_vec) {
@@ -258,7 +259,7 @@ int main()
 
 #include <monlang-LV1/ast/visitors/Unparse.h>
 
-Term Term_(std::string operation) {
+Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
     std::vector<Word> words;
     for (auto token: str_vec) {
@@ -276,8 +277,8 @@ std::ostream& operator<<(std::ostream& os, Term term) {
     visitAst(Unparse(oss), word);
 
     /* then remove extra parentheses */
-    std::string tmp = oss.str();
-    auto res = std::string(tmp.begin() + 1, tmp.end() - 1);
+    my::string tmp = oss.str();
+    auto res = my::string(tmp.begin() + 1, tmp.end() - 1);
     return os << res;
 }
 
@@ -387,7 +388,7 @@ namespace {
 
 // returns the position of the freshly parenthesized operation operator..
 // ..or UINT(-1) if no operation were found
-static UINT parenthesizeFirstEncounteredOp(Term*, std::vector<std::string> opvals, Direction);
+static UINT parenthesizeFirstEncounteredOp(Term*, std::vector<my::string> opvals, Direction);
 
 void fixPrecedence(Term& term) {
     ASSERT (term.words.size() % 2 == 1);
@@ -406,7 +407,7 @@ void fixPrecedence(Term& term) {
     }
 }
 
-static UINT parenthesizeFirstEncounteredOp(Term* term, std::vector<std::string> opvals, Direction direction) {
+static UINT parenthesizeFirstEncounteredOp(Term* term, std::vector<my::string> opvals, Direction direction) {
     unless (term->words.size() >= 3) {
         return -1; // no optn can be found
     }

@@ -4,14 +4,15 @@
 #include <monlang-LV2/ast/Expression.h>
 #include <monlang-LV2/ast/expr/BlockExpression.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 using WhileBlock = BlockExpression;
 
 struct WhileStatement {
-    static const std::string WHILE_KEYWORD;
-    static const std::string UNTIL_KEYWORD;
+    static const my::string WHILE_KEYWORD;
+    static const my::string UNTIL_KEYWORD;
 
     Expression condition;
     WhileBlock block;
@@ -31,7 +32,7 @@ struct C_DoStatement;
 struct C_WhileStatement;
 
 struct C_DoStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     WhileBlock block;
 
@@ -45,8 +46,8 @@ struct C_DoStatement {
 };
 
 struct C_WhileStatement {
-    static const std::string WHILE_KEYWORD;
-    static const std::string UNTIL_KEYWORD;
+    static const my::string WHILE_KEYWORD;
+    static const my::string UNTIL_KEYWORD;
 
     Expression condition;
     bool until_loop = false;

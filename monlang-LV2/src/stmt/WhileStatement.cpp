@@ -7,6 +7,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/stub-ctor.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -30,12 +31,12 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string WhileStatement::WHILE_KEYWORD = "while";
-const std::string WhileStatement::UNTIL_KEYWORD = "until";
+const my::string WhileStatement::WHILE_KEYWORD = "while";
+const my::string WhileStatement::UNTIL_KEYWORD = "until";
 
-const std::string C_DoStatement::KEYWORD = "do";
-const std::string C_WhileStatement::WHILE_KEYWORD = WhileStatement::WHILE_KEYWORD;
-const std::string C_WhileStatement::UNTIL_KEYWORD = WhileStatement::UNTIL_KEYWORD;
+const my::string C_DoStatement::KEYWORD = "do";
+const my::string C_WhileStatement::WHILE_KEYWORD = WhileStatement::WHILE_KEYWORD;
+const my::string C_WhileStatement::UNTIL_KEYWORD = WhileStatement::UNTIL_KEYWORD;
 
 bool peekWhileStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

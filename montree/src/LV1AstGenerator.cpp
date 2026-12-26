@@ -3,8 +3,9 @@
 #include <utils/mem-utils.h>
 #include <utils/assert-utils.h>
 #include <utils/defer-util.h>
+#include <utils/mystl/mystring.h>
 
-static const std::vector<std::string> WORDS = {
+static const std::vector<my::string> WORDS = {
     "sbt",
     "assoc",
     "ppg",
@@ -15,7 +16,7 @@ static const std::vector<std::string> WORDS = {
     "atom"
 };
 
-static void update_word_proba(std::string key, unsigned long new_value, std::map<std::string, unsigned long>& proba) {
+static void update_word_proba(my::string key, unsigned long new_value, std::map<my::string, unsigned long>& proba) {
     ASSERT (proba.find(key) != proba.end());
     ASSERT (new_value <= 100'000);
     long diff = new_value >= proba[key]? +(new_value - proba[key]) : -(proba[key] - new_value);
@@ -29,21 +30,21 @@ static void update_word_proba(std::string key, unsigned long new_value, std::map
     }
 }
 
-// static std::map<std::string, long> backup_word_probas(const std::map<std::string, unsigned long>& proba) {
-//     std::map<std::string, long> res;
+// static std::map<my::string, long> backup_word_probas(const std::map<my::string, unsigned long>& proba) {
+//     std::map<my::string, long> res;
 //     for (auto word: WORDS) {
 //         res[word] = proba.at(word);
 //     }
 //     return res;
 // }
 
-// static void restore_word_probas(const std::map<std::string, long>& new_proba, std::map<std::string, unsigned long>& proba) {
+// static void restore_word_probas(const std::map<my::string, long>& new_proba, std::map<my::string, unsigned long>& proba) {
 //     for (auto word: WORDS) {
 //         proba[word] = new_proba.at(word);
 //     }
 // }
 
-// static void init_words(std::map<std::string, unsigned long>& proba) {
+// static void init_words(std::map<my::string, unsigned long>& proba) {
 //     /* all program words proba sum up to 100'000 */
 
 //     // proba["sbt"] =   50'000;
@@ -60,7 +61,7 @@ static void update_word_proba(std::string key, unsigned long new_value, std::map
 //     proba["atom"] =  100'000; // tmp
 // }
 
-static void init_map(std::map<std::string, unsigned long>& proba) {
+static void init_map(std::map<my::string, unsigned long>& proba) {
     /* each below proba is between 0 and 100'000 */
     proba["prog"] =     100'000;
     proba["sentence"] = 100'000;
@@ -184,12 +185,12 @@ Atom LV1AstGenerator::generateAtom() {
     static char c = 'a'; // a-z
     defer {c = (c - 'a' + 1) % 26 + 'a';};
 
-    return Atom{std::string(1, c)};
+    return Atom{my::string(1, c)};
 }
 
 CurlyBracketsGroup LV1AstGenerator::generateCurlyBracketsGroup() {
     ENTERING_GENERATION_ROUTINE();
-    auto backup = std::map<std::string, unsigned long>(proba);
+    auto backup = std::map<my::string, unsigned long>(proba);
     init_map(proba); // reset probas
     update_word_proba("cbg", 0, proba);
 

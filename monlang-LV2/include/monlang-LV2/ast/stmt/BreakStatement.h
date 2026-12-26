@@ -1,11 +1,12 @@
 #ifndef AST_BREAK_STATEMENT_H
 #define AST_BREAK_STATEMENT_H
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 struct BreakStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;

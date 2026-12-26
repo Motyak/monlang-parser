@@ -10,6 +10,8 @@
 #include <monlang-LV1/ast/CurlyBracketsGroup.h>
 #include <monlang-LV1/ast/Atom.h>
 
+#include <utils/mystl/mystring.h>
+
 #include <random>
 #include <map>
 
@@ -38,7 +40,7 @@ class LV1AstGenerator {
   private:
     std::mt19937 rng;
     std::uniform_int_distribution<unsigned long> rand;
-    std::map<std::string, unsigned long> proba;
+    std::map<my::string, unsigned long> proba;
     bool is_parent_call = true;
 
     // friend class RoutineRAII;

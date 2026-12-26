@@ -11,6 +11,7 @@
 #include <utils/vec-utils.h>
 #include <utils/assert-utils.h>
 #include <utils/vec-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -46,7 +47,7 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string Accumulation::SEPARATOR_SUFFIX = "=";
+const my::string Accumulation::SEPARATOR_SUFFIX = "=";
 
 bool peekAccumulation(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 2) {
@@ -96,7 +97,7 @@ MayFail<MayFail_<Accumulation>> consumeAccumulation(LV1::Program& prog) {
     unless (optr_found) {
         auto error = ERR(221);
         SET_NTH_WORD_ERR_OFFSET(error, /*nth*/2);
-        auto malformed = Malformed(MayFail_<Accumulation>{STUB(Lvalue_), std::string(), StubExpression_()}, error);
+        auto malformed = Malformed(MayFail_<Accumulation>{STUB(Lvalue_), my::string(), StubExpression_()}, error);
         SET_MALFORMED_TOKEN_FIELDS(malformed, /*from*/ sentence);
         return malformed;
     }
@@ -183,11 +184,11 @@ static std::optional<Term> extractValue(const ProgramSentence& sentence) {
     return term;
 }
 
-std::string Accumulation::SEPARATOR() {
+my::string Accumulation::SEPARATOR() {
     return operator_.name + Accumulation::SEPARATOR_SUFFIX;
 }
 
-std::string MayFail_<Accumulation>::SEPARATOR() {
+my::string MayFail_<Accumulation>::SEPARATOR() {
     return operator_.name + Accumulation::SEPARATOR_SUFFIX;
 }
 

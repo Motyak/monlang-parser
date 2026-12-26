@@ -9,6 +9,7 @@
 #include <utils/assert-utils.h>
 #include <utils/str-utils.h>
 #include <utils/mem-utils.h>
+#include <utils/mystl/mystring.h>
 
 #include <functional>
 
@@ -21,11 +22,11 @@ namespace {
     ..,with .peekchar() to peek a character..
     ..and .getchar() to extract a character
 */
-class mystring : public std::string {
+class mystring : public my::string {
   public:
-    mystring() : std::string(){}
-    mystring(std::string& str) : std::string(str){}
-    mystring(const std::string& str) : std::string(str){}
+    mystring() : my::string(){}
+    mystring(my::string& str) : my::string(str){}
+    mystring(const my::string& str) : my::string(str){}
     operator bool() const;
     char peekchar() const;
     char getchar();
@@ -187,7 +188,7 @@ namespace {
 class FixDecimalNumeral {
   private:
     Word& word;
-    std::optional<std::string> periodic_dec_part;
+    std::optional<my::string> periodic_dec_part;
 
   public:
     FixDecimalNumeral(Word& word) : word(word){}
@@ -204,12 +205,12 @@ void fixDecimalNumeral(Word& word) {
 }
 
 Numeral::Numeral(
-    const std::string& fmt,
-    const std::string& type,
-    const std::string& int1,
-    const std::string& int2,
-    const std::string& fixed,
-    const std::string& periodic
+    const my::string& fmt,
+    const my::string& type,
+    const my::string& int1,
+    const my::string& int2,
+    const my::string& fixed,
+    const my::string& periodic
 ) : fmt(fmt), type(type), int1(int1), int2(int2), fixed(fixed), periodic(periodic){}
 
 ///////////////////////////////////////////////////////////
@@ -272,7 +273,7 @@ void FixDecimalNumeral::operator()(auto*) {
 
 namespace {
 
-consume_fn_t constant(const std::string& const_) {
+consume_fn_t constant(const my::string& const_) {
     return [const_](mystring& str){
         auto res = mystring();
 

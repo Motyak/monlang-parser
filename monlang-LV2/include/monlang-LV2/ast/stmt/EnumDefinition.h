@@ -4,12 +4,13 @@
 #include <monlang-LV2/ast/expr/Symbol.h>
 #include <monlang-LV2/ast/Expression.h>
 
+#include <utils/mystl/mystring.h>
+
 #include <vector>
-#include <string>
 #include <optional>
 
 struct EnumDefinition {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     Symbol enum_;
     struct EnumValue {

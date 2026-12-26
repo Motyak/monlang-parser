@@ -5,10 +5,11 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mem-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
-const std::string NullStatement::KEYWORD = ";";
+const my::string NullStatement::KEYWORD = ";";
 
 bool peekNullStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

@@ -10,6 +10,7 @@
 #include <monlang-LV1/ast/token_len.h>
 
 #include <utils/assert-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -38,7 +39,7 @@
     } \
     error._info["err_offset"] = err_offset
 
-const std::string EnumDefinition::KEYWORD = "enum";
+const my::string EnumDefinition::KEYWORD = "enum";
 
 bool peekEnumDefinition(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

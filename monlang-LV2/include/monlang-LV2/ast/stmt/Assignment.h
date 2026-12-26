@@ -4,11 +4,12 @@
 #include <monlang-LV2/ast/Lvalue.h>
 #include <monlang-LV2/ast/Expression.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 struct Assignment {
-    static const std::string SEPARATOR;
+    static const my::string SEPARATOR;
 
     Lvalue variable;
     Expression value;

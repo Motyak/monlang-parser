@@ -4,13 +4,14 @@
 #include <monlang-LV2/ast/Expression.h>
 #include <monlang-LV2/ast/expr/BlockExpression.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 using ForeachBlock = BlockExpression;
 
 struct ForeachStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     Expression iterable;
     ForeachBlock block;

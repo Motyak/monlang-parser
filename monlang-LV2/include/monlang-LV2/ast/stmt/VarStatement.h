@@ -4,11 +4,12 @@
 #include <monlang-LV2/ast/expr/Symbol.h>
 #include <monlang-LV2/ast/Expression.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 struct VarStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     Symbol variable;
     Expression value;

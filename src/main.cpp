@@ -14,6 +14,7 @@
 #include <utils/loop-utils.h>
 #include <utils/env-utils.h>
 #include <utils/unicode_eaw.h>
+#include <utils/mystl/mystring.h>
 
 #include <future>
 
@@ -94,7 +95,7 @@ int fileinput_main(int argc, char* argv[]) {
     (void)argc;
     const auto filename = argv[1];
 
-    std::string input_str;
+    my::string input_str;
     try {
         input_str = slurp_file(filename);
     }
@@ -268,7 +269,7 @@ struct UnicharTableEntry {
     uint8_t size = 1; // between 1 and 4 bytes
     bool is_fullwidth = false;
 };
-std::vector<UnicharTableEntry> createUnicharTable(const std::string&);
+std::vector<UnicharTableEntry> createUnicharTable(const my::string&);
 
 void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
     //TODO: other errors
@@ -317,8 +318,8 @@ void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
             out << parsingRes._source.name << ":" << err_start.line << ":" << err_start.column << ": LV1 error: Malformed " << token.name << "\n";
             out << rjust(err_start.line, 5) << " | " << sourceLines.at(err_start.line - 1) << "\n";
             out << "      | ";
-            auto token_start_lineIndex = token.start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (token.start.line - 1), size_t(0), [](size_t a, const std::string& b){return a + b.size() + 1;});
-            auto err_start_lineIndex = err_start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (err_start.line - 1), size_t(0), [](size_t a, const std::string& b){return a + b.size() + 1;});
+            auto token_start_lineIndex = token.start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (token.start.line - 1), size_t(0), [](size_t a, const my::string& b){return a + b.size() + 1;});
+            auto err_start_lineIndex = err_start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (err_start.line - 1), size_t(0), [](size_t a, const my::string& b){return a + b.size() + 1;});
             auto unichar = createUnicharTable(sourceLines.at(err_start.line - 1));
             size_t i = 0;
             if (print_token_start_as_well) {
@@ -361,8 +362,8 @@ void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
             out << parsingRes._source.name << ":" << err_start.line << ":" << err_start.column << ": LV2 error: Malformed " << token.name << "\n";
             out << rjust(err_start.line, 5) << " | " << sourceLines.at(err_start.line - 1) << "\n";
             out << "      | ";
-            auto token_start_lineIndex = token.start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (token.start.line - 1), size_t(0), [](size_t a, const std::string& b){return a + b.size() + 1;});
-            auto err_start_lineIndex = err_start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (err_start.line - 1), size_t(0), [](size_t a, const std::string& b){return a + b.size() + 1;});
+            auto token_start_lineIndex = token.start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (token.start.line - 1), size_t(0), [](size_t a, const my::string& b){return a + b.size() + 1;});
+            auto err_start_lineIndex = err_start.i - std::accumulate(sourceLines.begin(), sourceLines.begin() + (err_start.line - 1), size_t(0), [](size_t a, const my::string& b){return a + b.size() + 1;});
             auto unichar = createUnicharTable(sourceLines.at(err_start.line - 1));
             size_t i = 0;
             if (print_token_start_as_well) {
@@ -397,7 +398,7 @@ void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
 
 // table associating byte str index to its corresponding unichar entry
 // (multi-byte character => duplicate entries)
-std::vector<UnicharTableEntry> createUnicharTable(const std::string& str) {
+std::vector<UnicharTableEntry> createUnicharTable(const my::string& str) {
     auto res = std::vector<UnicharTableEntry>();
     size_t i = 0; // byte str index
     uint8_t unicharBytes[4];

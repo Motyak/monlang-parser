@@ -5,10 +5,11 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mem-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
-const std::string BreakStatement::KEYWORD = "break";
+const my::string BreakStatement::KEYWORD = "break";
 
 bool peekBreakStatement(const ProgramSentence& sentence) {
     unless (sentence.programWords.size() >= 1) {

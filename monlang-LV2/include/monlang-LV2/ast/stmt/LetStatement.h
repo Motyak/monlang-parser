@@ -4,11 +4,12 @@
 #include <monlang-LV2/ast/expr/Symbol.h>
 #include <monlang-LV2/ast/Lvalue.h>
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <cstddef>
 
 struct LetStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     Symbol alias;
     Lvalue variable;

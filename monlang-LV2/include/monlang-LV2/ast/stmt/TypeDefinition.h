@@ -3,11 +3,12 @@
 
 #include <monlang-LV2/ast/expr/Symbol.h>
 
+#include <utils/mystl/mystring.h>
+
 #include <vector>
-#include <string>
 
 struct TypeDefinition {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     Symbol type;
     std::vector<Symbol> subtypes;

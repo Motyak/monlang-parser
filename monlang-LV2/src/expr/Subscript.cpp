@@ -8,6 +8,7 @@
 #include <utils/variant-utils.h>
 #include <utils/str-utils.h>
 #include <utils/mem-utils.h>
+#include <utils/mystl/mystring.h>
 
 #define unless(x) if(!(x))
 
@@ -53,8 +54,8 @@ MayFail<MayFail_<Subscript>> buildSubscript(const Word& word) {
                 auto from = to_index_expr(atom_from);
                 auto to = to_index_expr(atom_to);
                 auto range = MayFail_<Subscript>::Range{from, to, /*exclusive*/true};
-                range._tokenLen = std::string("#").size() + atom_from._tokenLen
-                        + std::string("..<").size() + atom_to._tokenLen;
+                range._tokenLen = my::string("#").size() + atom_from._tokenLen
+                        + my::string("..<").size() + atom_to._tokenLen;
                 auto subscript = MayFail_<Subscript>{array, range, suffix};
                 subscript._tokenLen = psbg._tokenLen;
                 return subscript;
@@ -69,8 +70,8 @@ MayFail<MayFail_<Subscript>> buildSubscript(const Word& word) {
                 auto from = to_index_expr(atom_from);
                 auto to = to_index_expr(atom_to);
                 auto range = MayFail_<Subscript>::Range{from, to};
-                range._tokenLen = std::string("#").size() + atom_from._tokenLen
-                        + std::string("..").size() + atom_to._tokenLen;
+                range._tokenLen = my::string("#").size() + atom_from._tokenLen
+                        + my::string("..").size() + atom_to._tokenLen;
                 auto subscript = MayFail_<Subscript>{array, range, suffix};
                 subscript._tokenLen = psbg._tokenLen;
                 return subscript;
@@ -80,7 +81,7 @@ MayFail<MayFail_<Subscript>> buildSubscript(const Word& word) {
         atom_index._tokenLen = str.size();
         auto nth = to_index_expr(atom_index);
         auto index = MayFail_<Subscript>::Index{nth};
-        index._tokenLen = std::string("#").size() + atom_index._tokenLen;
+        index._tokenLen = my::string("#").size() + atom_index._tokenLen;
         auto subscript = MayFail_<Subscript>{array, index, suffix};
         subscript._tokenLen = psbg._tokenLen;
         return subscript;

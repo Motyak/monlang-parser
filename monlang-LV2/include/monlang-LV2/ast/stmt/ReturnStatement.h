@@ -3,12 +3,13 @@
 
 #include <monlang-LV2/ast/Expression.h>
 
+#include <utils/mystl/mystring.h>
+
 #include <optional>
-#include <string>
 #include <cstddef>
 
 struct ReturnStatement {
-    static const std::string KEYWORD;
+    static const my::string KEYWORD;
 
     std::optional<Expression> value;
 
