@@ -34,7 +34,6 @@ MayFail<MayFail_<FieldAccess>> buildFieldAccess(const Word& word) {
 
     auto atom_ptr = move_to_heap(path.rightPart);
     auto expr = buildExpression((Term)atom_ptr);
-    delete atom_ptr;
     unless (std::holds_alternative<Symbol*>(expr.val)) {
         auto error = ERR(712);
         SET_FIELD_ERR_OFFSET(error);

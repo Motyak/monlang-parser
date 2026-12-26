@@ -11,6 +11,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mem-utils.h>
 
 #define unless(x) if(!(x))
 
@@ -153,11 +154,10 @@ void FixPassByRef::operator()(Symbol* symbol) {
     symbol->_tokenLen -= 1; // &
     this->arg.val.passByRef = true;
 
-    auto* atom_ptr = new Atom{symbol->name};
+    auto* atom_ptr = new_ Atom{symbol->name};
     if (!peekSymbol(atom_ptr)) {
         this->nonSymbolLeftmostPassedByRef = true;
     }
-    delete atom_ptr;
 }
 } // end of anonymous namespace
 

@@ -23,9 +23,6 @@ bool peekSymbol(const Word& word) {
     auto expr_ = buildExpression((Term)word);
     auto res = std::holds_alternative<Symbol*>(expr_.val);
 
-    // we can safely delete Expression_ pointer before returning
-    delete_(expr_.val);
-
     return res;
 }
 
