@@ -1,18 +1,19 @@
 #ifndef ENV_UTILS_H
 #define ENV_UTILS_H
 
-#include <string>
+#include <utils/mystl/mystring.h>
+
 #include <optional>
 
-template <typename T = std::string>
-std::optional<T> tryenv(const std::string& var_name) {
+template <typename T = my::string>
+std::optional<T> tryenv(const my::string& var_name) {
     auto var = std::getenv(var_name.c_str());
     if (!var || *var == '\0') {
         return std::nullopt;
     }
 
-    if constexpr (std::is_same_v<T, std::string>) {
-        return std::string(var);
+    if constexpr (std::is_same_v<T, my::string>) {
+        return my::string(var);
     }
 
     else if constexpr (std::is_same_v<T, bool>) {

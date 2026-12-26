@@ -1,15 +1,17 @@
 #ifndef TOMMYSTRING_H
 #define TOMMYSTRING_H
 
+#include <utils/mystl/mystring.h>
+
 #include <iostream>
 #include <fstream>
 #include <limits>
 #include <sstream>
 
-static std::string interpret_escape_sequences(std::string);
+static my::string interpret_escape_sequences(my::string);
 
 #define tommy_str(raw_str) tommy_str(__FILE__, __LINE__, raw_str)
-inline std::string (tommy_str)(std::string filename, int lineno, std::string raw_str) {
+inline my::string(tommy_str)(my::string filename, int lineno, my::string raw_str) {
     /* /!\ only support indentation using tabs or 4 spaces times n */
 
     constexpr char TAB = 9;
@@ -19,7 +21,7 @@ inline std::string (tommy_str)(std::string filename, int lineno, std::string raw
     unsigned indentation_level = 0;
     bool is_indented_with_tabs = false; // could have left it uninitialized, doesn't matter
     {
-        auto ifs = std::ifstream(filename);
+        auto ifs = std::ifstream(filename.c_str());
         for(int i = 1; i <= lineno - 1; ++i) {
             ifs.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
         }
@@ -47,11 +49,11 @@ inline std::string (tommy_str)(std::string filename, int lineno, std::string raw
         ;
     }
 
-    std::string res("");
+    my::string res("");
     std::istringstream iss(raw_str);
     iss.ignore(); // initial newline
 
-    std::string cur_line;
+    my::string cur_line;
     if (is_indented_with_tabs) {
         while (std::getline(iss, cur_line) && cur_line.size() > indentation_level * 1) {
             res += cur_line.substr((indentation_level + 1) * 1) + "\n";
@@ -67,10 +69,10 @@ inline std::string (tommy_str)(std::string filename, int lineno, std::string raw
     return res.substr(0, res.size() - 1);
 }
 
-static std::string replace_all(std::string str, const std::string& from, const std::string& to)
+static my::string replace_all(my::string str, const my::string& from, const my::string& to)
 {
     size_t start_pos = 0;
-    while ((start_pos = str.find(from, start_pos)) != std::string::npos)
+    while ((start_pos = str.find(from, start_pos)) != my::string::npos)
     {
         str.replace(start_pos, from.length(), to);
         start_pos += to.length(); // Handles case where 'to' is a substring of 'from'
@@ -79,17 +81,17 @@ static std::string replace_all(std::string str, const std::string& from, const s
 }
 
 // /!\ will wrongly interpret escaped escape sequences (e.g.: '\\s' => '\SPACE instead of '\s')
-static std::string interpret_escape_sequences(std::string str) {
+static my::string interpret_escape_sequences(my::string str) {
     const char SPACE = ' ';
     auto from = R"(\s)";
-    auto to = std::string(1, SPACE);
+    auto to = my::string(1, SPACE);
     return replace_all(str, from, to);
 }
 
 #ifdef TOMMYSTRING_H_MAIN
 int main()
 {
-    std::string abc = tommy_str(R"END(
+    my::string abc = tommy_str(R"END(
         a
         b
         c
@@ -104,7 +106,7 @@ int main()
 
     std::cout << std::endl;
 
-        std::string fds = tommy_str(R"END(
+        my::string fds = tommy_str(R"END(
             f
                 d
                     s
@@ -119,7 +121,7 @@ int main()
 
    std::cout << std::endl;
 
-    std::string cpp = tommy_str(R"END(
+    my::string cpp = tommy_str(R"END(
         #define test
         #ifdef test
         #   error "test is defined"

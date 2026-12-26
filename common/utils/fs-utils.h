@@ -1,9 +1,11 @@
 #ifndef FS_UTILS_H
 #define FS_UTILS_H
 
+#include <utils/mystl/mystring.h>
+
 #include <filesystem>
 
-inline bool dir_exists(const std::string& path) {
+inline bool dir_exists(const my::string& path) {
     return std::filesystem::is_directory(path);
 }
 

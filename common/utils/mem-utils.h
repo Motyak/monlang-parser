@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <utility> // std::move
+#include <new>
 
 // must be defined in main.cpp / entrypoint..
 // .. where the arena is instanciated
