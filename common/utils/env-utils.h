@@ -6,7 +6,7 @@
 #include <optional>
 
 template <typename T = my::string>
-std::optional<T> tryenv(const my::string& var_name) {
+std::optional<T> tryenv(const std::string& var_name) {
     auto var = std::getenv(var_name.c_str());
     if (!var || *var == '\0') {
         return std::nullopt;
