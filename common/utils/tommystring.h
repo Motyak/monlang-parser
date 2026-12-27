@@ -11,7 +11,7 @@
 static my::string interpret_escape_sequences(my::string);
 
 #define tommy_str(raw_str) tommy_str(__FILE__, __LINE__, raw_str)
-inline my::string(tommy_str)(my::string filename, int lineno, my::string raw_str) {
+inline my::string (tommy_str)(my::string filename, int lineno, my::string raw_str) {
     /* /!\ only support indentation using tabs or 4 spaces times n */
 
     constexpr char TAB = 9;
