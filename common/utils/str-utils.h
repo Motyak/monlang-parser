@@ -20,7 +20,14 @@ inline my::string replace_all(const my::string& str, const my::string& from, con
     return _str;
 }
 
-#define escape_newlines(str) (replace_all(str, my::string(1, /*LF*/char(10)), "\\n"))
+#define escape_antislashes(str) \
+    replace_all(str, my::string(1, '\\'), "\\\\")
+
+#define escape_newlines(str) \
+    replace_all(str, my::string(1, '\n'), "\\n")
+
+#define escape_double_quotes(str) \
+    replace_all(str, my::string(1, '"'), "\\\"")
 
 inline my::vector<my::string> split(const my::string& str, const my::string& delim) {
     my::vector<my::string> res;
