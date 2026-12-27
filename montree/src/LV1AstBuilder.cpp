@@ -6,6 +6,7 @@
 #include <utils/vec-utils.h>
 #include <utils/variant-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <string>
 #include <iostream>
@@ -124,7 +125,7 @@ LV1AstBuilder::LV1AstBuilder(const my::string& input):
 LV1::Ast LV1AstBuilder::buildAst() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<my::string>{
+    const auto CANDIDATES = my::vector<my::string>{
         "ProgramSentence",
         "ProgramWord",
         "Program", // position here matters because 'starts_with()'
@@ -187,7 +188,7 @@ LV1::Program LV1AstBuilder::buildProgram() {
         return LV1::Program{};
     }
     
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
     do {
         sentences.push_back(buildProgramSentence());
         peekedLine = peekLine(tis);
@@ -209,7 +210,7 @@ ProgramSentence LV1AstBuilder::buildProgramSentence() {
         SHOULD_NOT_HAPPEN(); // empty program sentence
     }
     
-    std::vector<ProgramWord> programWords;
+    my::vector<ProgramWord> programWords;
     Line peekedLine;
     do {
         programWords.push_back(buildProgramWord());
@@ -226,7 +227,7 @@ ProgramSentence LV1AstBuilder::buildProgramSentence() {
 ProgramWord LV1AstBuilder::buildProgramWord() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<my::string>{
+    const auto CANDIDATES = my::vector<my::string>{
         "Atom",
         "PostfixSquareBracketsGroup",
         "PostfixParenthesesGroup",
@@ -330,7 +331,7 @@ Term LV1AstBuilder::buildTerm() {
         SHOULD_NOT_HAPPEN(); // empty term
     }
 
-    std::vector<Word> words;
+    my::vector<Word> words;
     Line peekedLine;
     do {
         words.push_back(buildWord());
@@ -347,7 +348,7 @@ Term LV1AstBuilder::buildTerm() {
 Word LV1AstBuilder::buildWord() {
     ENTERING_BUILD_ROUTINE();
 
-    const auto CANDIDATES = std::vector<my::string>{
+    const auto CANDIDATES = my::vector<my::string>{
         "Atom",
         "Quotation",
         "ParenthesesGroup",
@@ -431,7 +432,7 @@ ParenthesesGroup LV1AstBuilder::buildParenthesesGroup() {
         return ParenthesesGroup{};
     }
 
-    std::vector<Term> terms;
+    my::vector<Term> terms;
     do {
         terms.push_back(buildTerm());
         peekedLine = peekLine(tis);
@@ -454,7 +455,7 @@ SquareBracketsGroup LV1AstBuilder::buildSquareBracketsGroup() {
         return SquareBracketsGroup{};
     }
 
-    std::vector<Term> terms;
+    my::vector<Term> terms;
     do {
         terms.push_back(buildTerm());
         peekedLine = peekLine(tis);
@@ -477,7 +478,7 @@ MultilineSquareBracketsGroup LV1AstBuilder::buildMultilineSquareBracketsGroup() 
         SHOULD_NOT_HAPPEN(); // empty MSBG
     }
 
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
     do {
         sentences.push_back(buildProgramSentence());
         peekedLine = peekLine(tis);
@@ -500,7 +501,7 @@ CurlyBracketsGroup LV1AstBuilder::buildCurlyBracketsGroup() {
         return CurlyBracketsGroup{};
     }
 
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
     do {
         sentences.push_back(buildProgramSentence());
         peekedLine = peekLine(tis);

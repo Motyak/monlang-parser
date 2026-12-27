@@ -5,8 +5,8 @@
 #include <monlang-LV2/ast/Expression.h>
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
-#include <vector>
 #include <optional>
 
 struct EnumDefinition {
@@ -29,7 +29,7 @@ struct EnumDefinition {
         EnumValue() = default;
         EnumValue(const Symbol&, const Expression&);
     };
-    std::vector<EnumValue> enumValues;
+    my::vector<EnumValue> enumValues;
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;
@@ -37,7 +37,7 @@ struct EnumDefinition {
     size_t _tokenTrailingNewlines = 0;
     size_t _tokenId = 123456789;
     EnumDefinition() = default;
-    EnumDefinition(const Symbol&, const std::vector<EnumValue>&);
+    EnumDefinition(const Symbol&, const my::vector<EnumValue>&);
 };
 
 #endif // AST_ENUM_DEFINITION_H

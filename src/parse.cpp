@@ -4,13 +4,14 @@
 
 #include <utils/file-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 using ParsingResult::Status::LV1_ERR;
 using ParsingResult::Status::LV2_ERR;
 using ParsingResult::Status::LV2_OK;
 
-static std::vector<size_t> calculateNewlinesPos(const my::string& input) {
-    std::vector<size_t> res;
+static my::vector<size_t> calculateNewlinesPos(const my::string& input) {
+    my::vector<size_t> res;
     for (size_t i = 0; i < input.size(); ++i) {
         if (input[i] == NEWLINE) {
             res.push_back(i);
@@ -23,9 +24,9 @@ static std::vector<size_t> calculateNewlinesPos(const my::string& input) {
     returns a sequence of unichar (2+ byte utf8 character)
     position, along with their extra bytes count
 */
-static std::vector<std::pair<size_t, unsigned>>
+static my::vector<std::pair<size_t, unsigned>>
 calculateUnicharBytesPos(const my::string& input) {
-    std::vector<std::pair<size_t, unsigned>> res;
+    my::vector<std::pair<size_t, unsigned>> res;
     size_t pos = 0;
     unsigned count = 0;
     for (size_t i = 0; i < input.size(); ++i) {

@@ -8,6 +8,8 @@
 
 #include <monlang-LV1/ast/Word.h>
 
+#include <utils/mystl/myvector.h>
+
 template <>
 struct MayFail_<FunctionCall> {
     struct Argument {
@@ -21,13 +23,13 @@ struct MayFail_<FunctionCall> {
     };
 
     MayFail<Expression_> function;
-    std::vector<MayFail<Argument>> arguments;
+    my::vector<MayFail<Argument>> arguments;
 
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
     size_t _groupNesting = 0;
     MayFail_() = default;
-    explicit MayFail_(const MayFail<Expression_>&, const std::vector<MayFail<Argument>>&);
+    explicit MayFail_(const MayFail<Expression_>&, const my::vector<MayFail<Argument>>&);
 
     explicit MayFail_(FunctionCall);
     explicit operator FunctionCall() const;

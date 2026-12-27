@@ -8,9 +8,11 @@
 #include <monlang-LV2/Expression.h>
 #include <monlang-LV2/Lvalue.h>
 
+#include <utils/mystl/myvector.h>
+
 class ReconstructLV2Tokens {
   public:
-    ReconstructLV2Tokens(Tokens&, const std::vector<size_t>& newlinesPos={}, const std::vector<std::pair<size_t, unsigned>>& = {});
+    ReconstructLV2Tokens(Tokens&, const my::vector<size_t>& newlinesPos={}, const my::vector<std::pair<size_t, unsigned>>& = {});
 
     // entrypoint
     void operator()(MayFail<MayFail_<LV2::Program>>&);
@@ -54,8 +56,8 @@ class ReconstructLV2Tokens {
 
   private:
     Tokens& tokens;
-    const std::vector<size_t> newlinesPos; // sorted asc
-    const std::vector<std::pair<size_t, unsigned>> unicharBytesPos; // key sorted asc
+    const my::vector<size_t> newlinesPos; // sorted asc
+    const my::vector<std::pair<size_t, unsigned>> unicharBytesPos; // key sorted asc
 
     size_t curPos = 0;
     MayFail<Statement_> curStmt;

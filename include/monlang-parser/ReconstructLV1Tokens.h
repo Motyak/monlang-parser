@@ -9,9 +9,11 @@
 #include <monlang-LV1/Word.h>
 #include <monlang-LV1/ast/_PostfixLeftPart.h>
 
+#include <utils/mystl/myvector.h>
+
 class ReconstructLV1Tokens {
   public:
-    ReconstructLV1Tokens(Tokens&, const std::vector<size_t>& newlinesPos = {}, const std::vector<std::pair<size_t, unsigned>>& = {});
+    ReconstructLV1Tokens(Tokens&, const my::vector<size_t>& newlinesPos = {}, const my::vector<std::pair<size_t, unsigned>>& = {});
 
     // entrypoint
     void operator()(MayFail<MayFail_<Program>>&);
@@ -35,8 +37,8 @@ class ReconstructLV1Tokens {
 
   private:
     Tokens& tokens;
-    const std::vector<size_t> newlinesPos; // sorted asc
-    const std::vector<std::pair<size_t, unsigned>> unicharBytesPos; // key sorted asc
+    const my::vector<size_t> newlinesPos; // sorted asc
+    const my::vector<std::pair<size_t, unsigned>> unicharBytesPos; // key sorted asc
 
     size_t curPos = 0;
     bool isProgramWord;

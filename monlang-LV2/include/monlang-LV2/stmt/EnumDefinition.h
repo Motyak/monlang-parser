@@ -8,6 +8,8 @@
 
 #include <monlang-LV1/ast/Program.h>
 
+#include <utils/mystl/myvector.h>
+
 template <>
 struct MayFail_<EnumDefinition> {
     Symbol enum_;
@@ -27,7 +29,7 @@ struct MayFail_<EnumDefinition> {
         EnumValue() = default;
         EnumValue(const Symbol&, const MayFail<Expression_>&);
     };
-    std::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>> enumValues;
+    my::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>> enumValues;
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0; // TODO: no need
@@ -35,7 +37,7 @@ struct MayFail_<EnumDefinition> {
     size_t _tokenTrailingNewlines = 0;
     size_t _tokenId = 123456789;
     MayFail_() = default;
-    explicit MayFail_(const Symbol&, const std::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>&);
+    explicit MayFail_(const Symbol&, const my::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>&);
 
     explicit MayFail_(const EnumDefinition&);
     explicit operator EnumDefinition() const;

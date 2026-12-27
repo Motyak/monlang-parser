@@ -8,6 +8,7 @@
 #include <utils/assert-utils.h>
 #include <utils/stub-ctor.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -268,7 +269,7 @@ static MayFail<MayFail_<C_WhileStatement>> consumeC_WhileStatement(LV1::Program&
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );

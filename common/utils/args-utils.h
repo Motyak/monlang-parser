@@ -2,6 +2,7 @@
 #define ARGS_UTILS_H
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <utility>
 #include <vector>
@@ -18,13 +19,13 @@ inline bool args_contain(int argc, char* argv[], const my::string& arg) {
 
 inline std::pair<
     /* from start to sep (excluded) */
-    std::vector<my::string>,
+    my::vector<my::string>,
     /* from sep+1 to end (included) */
-    std::vector<my::string>
+    my::vector<my::string>
 >
 split_args_in_two(int argc, char* argv[], const my::string& sep) {
-    std::vector<my::string> left;
-    std::vector<my::string> right;
+    my::vector<my::string> left;
+    my::vector<my::string> right;
 
     int i = 1;
     for (; i < argc; ++i) {

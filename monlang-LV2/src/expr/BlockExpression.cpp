@@ -9,6 +9,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/loop-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define until(x) while(!(x))
 
@@ -21,7 +22,7 @@ MayFail<MayFail_<BlockExpression>> buildBlockExpression(const Word& word) {
     ASSERT (std::holds_alternative<CurlyBracketsGroup*>(word));
     auto cbg = *std::get<CurlyBracketsGroup*>(word);
 
-    auto statements = std::vector<MayFail<Statement_>>();
+    auto statements = my::vector<MayFail<Statement_>>();
     LOOP until (cbg.sentences.empty()) {
         auto statement = consumeStatement((Subprogram&)cbg);
         // handle oneline block expr, to adapt token_len accordingly
@@ -52,14 +53,14 @@ MayFail<MayFail_<BlockExpression>> buildBlockExpression(const Word& word) {
     return blockExpr;
 }
 
-BlockExpression::BlockExpression(const std::vector<Statement>& statements) : statements(statements){}
+BlockExpression::BlockExpression(const my::vector<Statement>& statements) : statements(statements){}
 
 MayFail_<BlockExpression>::MayFail_(_dummy_stub) : _stub(true){}
 
-MayFail_<BlockExpression>::MayFail_(const std::vector<MayFail<Statement_>>& statements) : statements(statements){}
+MayFail_<BlockExpression>::MayFail_(const my::vector<MayFail<Statement_>>& statements) : statements(statements){}
 
 MayFail_<BlockExpression>::MayFail_(BlockExpression blockExpr) {
-    auto statements = std::vector<MayFail<Statement_>>();
+    auto statements = my::vector<MayFail<Statement_>>();
     for (auto e: blockExpr.statements) {
         statements.push_back(wrap_stmt(e));
     }
@@ -70,7 +71,7 @@ MayFail_<BlockExpression>::MayFail_(BlockExpression blockExpr) {
 }
 
 MayFail_<BlockExpression>::operator BlockExpression() const {
-    auto statements = std::vector<Statement>();
+    auto statements = my::vector<Statement>();
     for (auto e: this->statements) {
         statements.push_back(unwrap_stmt(e.value()));
     }

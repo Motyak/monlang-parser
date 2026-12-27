@@ -5,6 +5,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define SET_TOKEN_FIELDS(exprStmt, sentence) \
     exprStmt._tokenLeadingNewlines = sentence._tokenLeadingNewlines; \
@@ -50,7 +51,7 @@ MayFail<MayFail_<ExpressionStatement>> consumeExpressionStatement(LV1::Program& 
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );

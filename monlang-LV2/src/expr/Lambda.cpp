@@ -12,6 +12,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/loop-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 #define until(x) while(!(x))
@@ -70,7 +71,7 @@ MayFail<MayFail_<Lambda>> buildLambda(const Word& word) {
     ASSERT (std::holds_alternative<CurlyBracketsGroup*>(assoc.rightPart));
 
     auto leftPart = *std::get<ParenthesesGroup*>(assoc.leftPart);
-    std::vector<Symbol> parameters;
+    my::vector<Symbol> parameters;
     std::optional<Symbol> variadicParameter;
     for (size_t i = 0; i < leftPart.terms.size(); ++i) {
         auto term = leftPart.terms.at(i);
@@ -99,13 +100,13 @@ MayFail<MayFail_<Lambda>> buildLambda(const Word& word) {
 }
 
 Lambda::Lambda(
-    const std::vector<Symbol>& parameters,
+    const my::vector<Symbol>& parameters,
     const std::optional<Symbol>& variadicParameter,
     const LambdaBlock& body
 ) : parameters(parameters), variadicParameter(variadicParameter), body(body){}
 
 MayFail_<Lambda>::MayFail_(
-    const std::vector<Symbol>& parameters,
+    const my::vector<Symbol>& parameters,
     const std::optional<Symbol>& variadicParameter,
     const MayFail<MayFail_<LambdaBlock>>& body
 ) : parameters(parameters), variadicParameter(variadicParameter), body(body){}

@@ -10,6 +10,7 @@
 #include <utils/assert-utils.h>
 #include <utils/stub-ctor.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -134,7 +135,7 @@ MayFail<MayFail_<ForeachStatement>> consumeForeachStatement(LV1::Program& prog) 
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );
@@ -144,13 +145,13 @@ static ProgramSentence consumeSentence(LV1::Program& prog) {
 static std::optional<Term> extractIterable(const ProgramSentence& sentence) {
     ASSERT (sentence.programWords.size() >= 3);
 
-    auto iterable_as_sentence = std::vector<ProgramWord>(
+    auto iterable_as_sentence = my::vector<ProgramWord>(
         sentence.programWords.begin() + 1,
         sentence.programWords.end() - 1
     );
 
     size_t wordsTokenLen = 0;
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto e: iterable_as_sentence) {
         unless (holds_word(e)) {
             return {};

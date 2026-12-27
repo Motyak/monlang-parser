@@ -15,6 +15,7 @@
 #include <utils/env-utils.h>
 #include <utils/unicode_eaw.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <future>
 
@@ -146,7 +147,7 @@ void handleParsingResult(const ParsingResult& parsingRes) {
         std::ofstream("out/LV2.tokens.json", std::ios::trunc);
     }
 
-    auto tasks = std::vector<std::future<void>>{};
+    auto tasks = my::vector<std::future<void>>{};
 
     /* write out/LV1.tokens.json */ tasks.emplace_back(std::async(std::launch::async, [&parsingRes]()
     {
@@ -269,7 +270,7 @@ struct UnicharTableEntry {
     uint8_t size = 1; // between 1 and 4 bytes
     bool is_fullwidth = false;
 };
-std::vector<UnicharTableEntry> createUnicharTable(const my::string&);
+my::vector<UnicharTableEntry> createUnicharTable(const my::string&);
 
 void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
     //TODO: other errors
@@ -398,8 +399,8 @@ void reportTraceback(std::ostream& out, const ParsingResult& parsingRes) {
 
 // table associating byte str index to its corresponding unichar entry
 // (multi-byte character => duplicate entries)
-std::vector<UnicharTableEntry> createUnicharTable(const my::string& str) {
-    auto res = std::vector<UnicharTableEntry>();
+my::vector<UnicharTableEntry> createUnicharTable(const my::string& str) {
+    auto res = my::vector<UnicharTableEntry>();
     size_t i = 0; // byte str index
     uint8_t unicharBytes[4];
     uint32_t codepoint;

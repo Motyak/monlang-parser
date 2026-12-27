@@ -4,8 +4,9 @@
 #include <utils/assert-utils.h>
 #include <utils/defer-util.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
-static const std::vector<my::string> WORDS = {
+static const my::vector<my::string> WORDS = {
     "sbt",
     "assoc",
     "ppg",
@@ -22,7 +23,7 @@ static void update_word_proba(my::string key, unsigned long new_value, std::map<
     long diff = new_value >= proba[key]? +(new_value - proba[key]) : -(proba[key] - new_value);
     proba[key] = new_value;
 
-    std::vector other_words(WORDS.begin(), WORDS.end());
+    my::vector<my::string> other_words(WORDS.begin(), WORDS.end());
     std::erase_if(other_words, [&key, &proba](auto word){return word == key || proba[word] == 0;});
 
     for (auto other_word: other_words) {
@@ -112,7 +113,7 @@ LV1AstGenerator::RoutineRAII::~RoutineRAII() {
 LV1::Program LV1AstGenerator::generateProgram() {
     ENTERING_GENERATION_ROUTINE();
 
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
 
     while (proba["sentence"] >= rand(rng)) {
         sentences.push_back(generateProgramSentence());
@@ -123,7 +124,7 @@ LV1::Program LV1AstGenerator::generateProgram() {
 
 ProgramSentence LV1AstGenerator::generateProgramSentence() {
     ENTERING_GENERATION_ROUTINE();
-    std::vector<ProgramWord> programWords;
+    my::vector<ProgramWord> programWords;
 
     while (proba["pw"] >= rand(rng)) {
         programWords.push_back(generateProgramWord());
@@ -194,7 +195,7 @@ CurlyBracketsGroup LV1AstGenerator::generateCurlyBracketsGroup() {
     init_map(proba); // reset probas
     update_word_proba("cbg", 0, proba);
 
-    std::vector<ProgramSentence> sentences;
+    my::vector<ProgramSentence> sentences;
     while (proba["sentence"] >= rand(rng)) {
         sentences.push_back(generateProgramSentence());
     }

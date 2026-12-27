@@ -6,10 +6,12 @@
 
 #include <monlang-LV1/ast/Program.h>
 
+#include <utils/mystl/myvector.h>
+
 template <>
 struct MayFail_<StructDefinition> {
     Symbol struct_;
-    std::vector<MayFail<StructDefinition::Field>> fields;
+    my::vector<MayFail<StructDefinition::Field>> fields;
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;
@@ -17,7 +19,7 @@ struct MayFail_<StructDefinition> {
     size_t _tokenTrailingNewlines = 0;
     size_t _tokenId = 123456789;
     MayFail_() = default;
-    explicit MayFail_(const Symbol&, const std::vector<MayFail<StructDefinition::Field>>&);
+    explicit MayFail_(const Symbol&, const my::vector<MayFail<StructDefinition::Field>>&);
 
     explicit MayFail_(const StructDefinition&);
     explicit operator StructDefinition() const;

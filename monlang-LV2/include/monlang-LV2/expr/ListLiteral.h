@@ -5,6 +5,7 @@
 #include <monlang-LV2/Expression.h>
 
 #include <utils/MayFail.h>
+#include <utils/mystl/myvector.h>
 
 template <>
 struct MayFail_<ListLiteral> {
@@ -16,14 +17,14 @@ struct MayFail_<ListLiteral> {
         Argument() = default;
         Argument(const MayFail<Expression_>&);
     };
-    std::vector<Argument> arguments;
+    my::vector<Argument> arguments;
 
     std::optional<std::any> _msbg = std::nullopt; // MultilineSquareBracketsGroup
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
     size_t _groupNesting = 0;
     MayFail_() = default;
-    explicit MayFail_(const std::vector<Argument>&);
+    explicit MayFail_(const my::vector<Argument>&);
 
     explicit MayFail_(ListLiteral);
     explicit operator ListLiteral() const;

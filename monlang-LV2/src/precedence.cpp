@@ -11,6 +11,7 @@
 #include <utils/mem-utils.h>
 #include <utils/str-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <cstdint>
 
@@ -94,7 +95,7 @@ std::optional<Operator> next_optr(Term term, Operator op) {
 
 // extract operation from Term, as a sub-Term
 Term extract_optn(Term term, Operator op) {
-    std::vector<Word> words;
+    my::vector<Word> words;
     words.push_back(left_opnd(term, op));
     words.push_back(asWord(op.val));
     words.push_back(right_opnd(term, op));
@@ -126,13 +127,13 @@ void parenthesize_optn(Term* term, Operator op) {
     auto operation = ParenthesesGroup_(extract_optn(*term, op));
 
     // copy all words BEFORE operation
-    auto left_words = std::vector<Word>(term->words.begin(), term->words.begin() + op.pos - 1);
+    auto left_words = my::vector<Word>(term->words.begin(), term->words.begin() + op.pos - 1);
 
     // copy all words AFTER operation
-    auto right_words = std::vector<Word>(term->words.begin() + op.pos + 2, term->words.end());
+    auto right_words = my::vector<Word>(term->words.begin() + op.pos + 2, term->words.end());
 
     // concat both ends with the new parenthesized operation
-    std::vector<Word> new_words = vec_concat({
+    my::vector<Word> new_words = vec_concat({
         left_words,
         {asWord(operation)},
         right_words,
@@ -149,7 +150,7 @@ void parenthesize_optn(Term* term, Operator op) {
 
 Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto str: str_vec) {
         words.push_back(asWord(Atom{str}));
     }
@@ -187,7 +188,7 @@ int main()
 
 Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto token: str_vec) {
         words.push_back(asWord(Atom{token}));
     }
@@ -219,7 +220,7 @@ int main()
 
 Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto token: str_vec) {
         words.push_back(asWord(Atom{token}));
     }
@@ -261,7 +262,7 @@ int main()
 
 Term Term_(my::string operation) {
     auto str_vec = split(operation, " ");
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto token: str_vec) {
         words.push_back(asWord(Atom{token}));
     }
@@ -344,7 +345,7 @@ int main()
 
 #define unless(x) if(!(x))
 
-const std::vector<std::pair<Operators,Associativity>>
+const my::vector<std::pair<Operators,Associativity>>
 PRECEDENCE_TABLE = {
     /* ordered from highest precedence to lowest */
     {{"**"}, RIGHT_ASSOCIATIVE},
@@ -388,7 +389,7 @@ namespace {
 
 // returns the position of the freshly parenthesized operation operator..
 // ..or UINT(-1) if no operation were found
-static UINT parenthesizeFirstEncounteredOp(Term*, std::vector<my::string> opvals, Direction);
+static UINT parenthesizeFirstEncounteredOp(Term*, my::vector<my::string> opvals, Direction);
 
 void fixPrecedence(Term& term) {
     ASSERT (term.words.size() % 2 == 1);
@@ -407,7 +408,7 @@ void fixPrecedence(Term& term) {
     }
 }
 
-static UINT parenthesizeFirstEncounteredOp(Term* term, std::vector<my::string> opvals, Direction direction) {
+static UINT parenthesizeFirstEncounteredOp(Term* term, my::vector<my::string> opvals, Direction direction) {
     unless (term->words.size() >= 3) {
         return -1; // no optn can be found
     }

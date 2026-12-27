@@ -22,6 +22,7 @@
 #include <utils/mem-utils.h>
 #include <utils/vec-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if (!(x))
 
@@ -55,7 +56,7 @@ MayFail<Expression_> buildExpression(const Term& term) {
                 }
             }
         }
-        term_.words = std::vector<Word>(term_.words.begin(), term_.words.begin() + i);
+        term_.words = my::vector<Word>(term_.words.begin(), term_.words.begin() + i);
         // we intentionally keep _tokenLen as is
     }
 

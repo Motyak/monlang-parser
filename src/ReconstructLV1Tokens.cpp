@@ -20,6 +20,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/loop-utils.h>
+#include <utils/mystl/myvector.h>
 
 #include <algorithm>
 #include <numeric>
@@ -554,7 +555,7 @@ void ReconstructLV1Tokens::operator()(MayFail_<Association>* assoc) {
 
 ///////////////////////////////////////////////////////////////
 
-ReconstructLV1Tokens::ReconstructLV1Tokens(Tokens& tokens, const std::vector<size_t>& newlinesPos, const std::vector<std::pair<size_t, unsigned>>& unicharBytesPos)
+ReconstructLV1Tokens::ReconstructLV1Tokens(Tokens& tokens, const my::vector<size_t>& newlinesPos, const my::vector<std::pair<size_t, unsigned>>& unicharBytesPos)
         : tokens(tokens), newlinesPos(newlinesPos), unicharBytesPos(unicharBytesPos){}
 
 TokenId ReconstructLV1Tokens::newToken() {

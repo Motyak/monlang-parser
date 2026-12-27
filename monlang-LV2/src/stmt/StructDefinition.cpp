@@ -11,6 +11,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -121,7 +122,7 @@ MayFail<MayFail_<StructDefinition>> consumeStructDefinition(LV1::Program& prog) 
         return malformed;
     }
 
-    std::vector<MayFail<StructDefinition::Field>> fields;
+    my::vector<MayFail<StructDefinition::Field>> fields;
     for (auto sentence_: block.sentences) {
         Symbol type, name;
 
@@ -217,7 +218,7 @@ MayFail<MayFail_<StructDefinition>> consumeStructDefinition(LV1::Program& prog) 
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );
@@ -227,15 +228,15 @@ static ProgramSentence consumeSentence(LV1::Program& prog) {
 StructDefinition::Field::Field(const Symbol& type, const Symbol& name)
         : pair(Pair{type, name}){}
 
-StructDefinition::StructDefinition(const Symbol& struct_, const std::vector<Field>& fields)
+StructDefinition::StructDefinition(const Symbol& struct_, const my::vector<Field>& fields)
         : struct_(struct_), fields(fields){}
 
-MayFail_<StructDefinition>::MayFail_(const Symbol& struct_, const std::vector<MayFail<StructDefinition::Field>>& fields)
+MayFail_<StructDefinition>::MayFail_(const Symbol& struct_, const my::vector<MayFail<StructDefinition::Field>>& fields)
         : struct_(struct_), fields(fields){}
 
 MayFail_<StructDefinition>::MayFail_(const StructDefinition& structdef) {
     this->struct_ = structdef.struct_;
-    auto fields = std::vector<MayFail<StructDefinition::Field>>();
+    auto fields = my::vector<MayFail<StructDefinition::Field>>();
     for (auto f: structdef.fields) {
         fields.push_back(f);
     }
@@ -250,7 +251,7 @@ MayFail_<StructDefinition>::MayFail_(const StructDefinition& structdef) {
 
 MayFail_<StructDefinition>::operator StructDefinition() const {
     auto struct_ = this->struct_;
-    auto fields = std::vector<StructDefinition::Field>();
+    auto fields = my::vector<StructDefinition::Field>();
     for (auto e: this->fields) {
         fields.push_back(e.value());
     }

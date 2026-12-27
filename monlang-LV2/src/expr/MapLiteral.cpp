@@ -14,6 +14,7 @@
 #include <utils/assert-utils.h>
 #include <utils/variant-utils.h>
 #include <utils/loop-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -121,7 +122,7 @@ MayFail<MayFail_<MapLiteral>> buildMapLiteral(const Word& word) {
 }
 
 static MayFail<MayFail_<MapLiteral>> buildOnelineMapLiteral(const SquareBracketsGroup& sbg) {
-    auto arguments = std::vector<MayFail<MayFail_<MapLiteral>::Argument>>();
+    auto arguments = my::vector<MayFail<MayFail_<MapLiteral>::Argument>>();
 
     LOOP for (auto term: sbg.terms) {
         if (__first_it) {
@@ -176,7 +177,7 @@ static MayFail<MayFail_<MapLiteral>> buildOnelineMapLiteral(const SquareBrackets
 static std::optional<Term> extractValue(const ProgramSentence&);
 
 static MayFail<MayFail_<MapLiteral>> buildMultilineMapLiteral(const MultilineSquareBracketsGroup& msbg) {
-    auto arguments = std::vector<MayFail<MayFail_<MapLiteral>::Argument>>();
+    auto arguments = my::vector<MayFail<MayFail_<MapLiteral>::Argument>>();
 
     LOOP for (auto sentence: msbg.sentences) {
         /* handle empty argument */
@@ -253,13 +254,13 @@ static MayFail<MayFail_<MapLiteral>> buildMultilineMapLiteral(const MultilineSqu
 
 static std::optional<Term> extractValue(const ProgramSentence& sentence) {
     ASSERT (sentence.programWords.size() >= 3);
-    auto value_as_sentence = std::vector<ProgramWord>(
+    auto value_as_sentence = my::vector<ProgramWord>(
         sentence.programWords.begin() + 2,
         sentence.programWords.end()
     );
 
     size_t wordsTokenLen = 0;
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto e: value_as_sentence) {
         unless (holds_word(e)) {
             return {};
@@ -278,17 +279,17 @@ static std::optional<Term> extractValue(const ProgramSentence& sentence) {
 MapLiteral::Argument::Argument(const Expression& key, const Expression& value)
         : pair(Pair{key, value}){}
 
-MapLiteral::MapLiteral(const std::vector<Argument>& arguments)
+MapLiteral::MapLiteral(const my::vector<Argument>& arguments)
         : arguments(arguments){}
 
 MayFail_<MapLiteral>::Argument::Argument(const MayFail<Expression_>& key, const MayFail<Expression_>& value)
         : pair(Pair{key, value}){}
 
-MayFail_<MapLiteral>::MayFail_(const std::vector<MayFail<Argument>>& arguments)
+MayFail_<MapLiteral>::MayFail_(const my::vector<MayFail<Argument>>& arguments)
         : arguments(arguments){}
 
 MayFail_<MapLiteral>::MayFail_(MapLiteral mapLiteral) {
-    auto arguments = std::vector<MayFail<Argument>>();
+    auto arguments = my::vector<MayFail<Argument>>();
     for (auto arg: mapLiteral.arguments) {
         if (arg.pair) {
             arguments.push_back(Argument{
@@ -307,7 +308,7 @@ MayFail_<MapLiteral>::MayFail_(MapLiteral mapLiteral) {
 }
 
 MayFail_<MapLiteral>::operator MapLiteral() const {
-    auto arguments = std::vector<MapLiteral::Argument>();
+    auto arguments = my::vector<MapLiteral::Argument>();
     for (auto arg: this->arguments) {
         if (arg.value().pair) {
             arguments.push_back(MapLiteral::Argument{

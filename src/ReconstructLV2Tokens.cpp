@@ -47,6 +47,7 @@
 #include <utils/assert-utils.h>
 #include <utils/loop-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mystl/myvector.h>
 
 #include <algorithm>
 #include <numeric>
@@ -1539,7 +1540,7 @@ void ReconstructLV2Tokens::operator()(Symbol* symbol) {
 
 ///////////////////////////////////////////////////////////////
 
-ReconstructLV2Tokens::ReconstructLV2Tokens(Tokens& tokens, const std::vector<size_t>& newlinesPos, const std::vector<std::pair<size_t, unsigned>>& unicharBytesPos)
+ReconstructLV2Tokens::ReconstructLV2Tokens(Tokens& tokens, const my::vector<size_t>& newlinesPos, const my::vector<std::pair<size_t, unsigned>>& unicharBytesPos)
         : tokens(tokens), newlinesPos(newlinesPos), unicharBytesPos(unicharBytesPos){}
 
 TokenId ReconstructLV2Tokens::newToken() {

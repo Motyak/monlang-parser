@@ -3,7 +3,8 @@
 
 #include <monlang-LV2/ast/Expression.h>
 
-#include <vector>
+#include <utils/mystl/myvector.h>
+
 #include <optional>
 #include <any>
 
@@ -18,13 +19,13 @@ struct MapLiteral {
         Argument() = default; // empty arg
         Argument(const Expression&, const Expression&);
     };
-    std::vector<Argument> arguments;
+    my::vector<Argument> arguments;
 
     std::optional<std::any> _msbg = std::nullopt; // MultilineSquareBracketsGroup
     size_t _tokenLen = 0;
     size_t _tokenId = 123456789;
     MapLiteral() = default;
-    MapLiteral(const std::vector<Argument>&);
+    MapLiteral(const my::vector<Argument>&);
 };
 
 #endif // AST_MAP_LITERAL_H

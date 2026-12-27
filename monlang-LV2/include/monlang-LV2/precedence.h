@@ -4,14 +4,15 @@
 #include <monlang-LV1/ast/Term.h>
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 enum Associativity {
     LEFT_ASSOCIATIVE,
     RIGHT_ASSOCIATIVE,
 };
 
-using Operators = std::vector<my::string>;
-extern const std::vector<std::pair<Operators,Associativity>>
+using Operators = my::vector<my::string>;
+extern const my::vector<std::pair<Operators,Associativity>>
 PRECEDENCE_TABLE;
 extern const Operators
 COMPOUND_ASSIGNMENT;

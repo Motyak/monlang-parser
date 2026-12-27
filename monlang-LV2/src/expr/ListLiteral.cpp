@@ -8,6 +8,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/variant-utils.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -43,7 +44,7 @@ MayFail<MayFail_<ListLiteral>> buildListLiteral(const Word& word) {
 }
 
 static MayFail<MayFail_<ListLiteral>> buildOnelineListLiteral(const SquareBracketsGroup& sbg) {
-    auto arguments = std::vector<MayFail_<ListLiteral>::Argument>();
+    auto arguments = my::vector<MayFail_<ListLiteral>::Argument>();
 
     for (auto term: sbg.terms) {
         auto expr = buildExpression(term);
@@ -59,7 +60,7 @@ static MayFail<MayFail_<ListLiteral>> buildOnelineListLiteral(const SquareBracke
 }
 
 static MayFail<MayFail_<ListLiteral>> buildMultilineListLiteral(const MultilineSquareBracketsGroup& msbg) {
-    auto arguments = std::vector<MayFail_<ListLiteral>::Argument>();
+    auto arguments = my::vector<MayFail_<ListLiteral>::Argument>();
 
     size_t __nth_it = 1;
     for (auto sentence: msbg.sentences) {
@@ -106,17 +107,17 @@ static MayFail<MayFail_<ListLiteral>> buildMultilineListLiteral(const MultilineS
 ListLiteral::Argument::Argument(const Expression& expr)
         : expr(expr){}
 
-ListLiteral::ListLiteral(const std::vector<Argument>& arguments)
+ListLiteral::ListLiteral(const my::vector<Argument>& arguments)
         : arguments(arguments){}
 
 MayFail_<ListLiteral>::Argument::Argument(const MayFail<Expression_>& expr)
         : expr(expr){}
 
-MayFail_<ListLiteral>::MayFail_(const std::vector<Argument>& arguments)
+MayFail_<ListLiteral>::MayFail_(const my::vector<Argument>& arguments)
         : arguments(arguments){}
 
 MayFail_<ListLiteral>::MayFail_(ListLiteral listLiteral) {
-    auto arguments = std::vector<Argument>();
+    auto arguments = my::vector<Argument>();
     for (auto arg: listLiteral.arguments) {
         unless (arg.expr) {
             arguments.push_back(Argument{});
@@ -131,7 +132,7 @@ MayFail_<ListLiteral>::MayFail_(ListLiteral listLiteral) {
 }
 
 MayFail_<ListLiteral>::operator ListLiteral() const {
-    auto arguments = std::vector<ListLiteral::Argument>();
+    auto arguments = my::vector<ListLiteral::Argument>();
     for (auto arg: this->arguments) {
         unless (arg.expr) {
             arguments.push_back(ListLiteral::Argument{});

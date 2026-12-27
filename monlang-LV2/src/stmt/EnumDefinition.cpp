@@ -11,6 +11,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -118,7 +119,7 @@ MayFail<MayFail_<EnumDefinition>> consumeEnumDefinition(LV1::Program& prog) {
         return malformed;
     }
 
-    std::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>> enumValues;
+    my::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>> enumValues;
     for (auto sentence_: block.sentences) {
         Symbol enumerator;
         MayFail<Expression_> enumerate;
@@ -222,7 +223,7 @@ MayFail<MayFail_<EnumDefinition>> consumeEnumDefinition(LV1::Program& prog) {
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );
@@ -231,13 +232,13 @@ static ProgramSentence consumeSentence(LV1::Program& prog) {
 
 static Term extractValue(const ProgramSentence& sentence) {
     ASSERT (sentence.programWords.size() >= 3);
-    auto rhs_as_sentence = std::vector<ProgramWord>(
+    auto rhs_as_sentence = my::vector<ProgramWord>(
         sentence.programWords.begin() + 2,
         sentence.programWords.end()
     );
 
     size_t wordsTokenLen = 0;
-    std::vector<Word> words;
+    my::vector<Word> words;
     for (auto e: rhs_as_sentence) {
         ASSERT (holds_word(e));
         auto word = get_word(e);
@@ -254,18 +255,18 @@ static Term extractValue(const ProgramSentence& sentence) {
 EnumDefinition::EnumValue::EnumValue(const Symbol& enumerator, const Expression& enumerate)
         : pair(Pair{enumerator, enumerate}){}
 
-EnumDefinition::EnumDefinition(const Symbol& enum_, const std::vector<EnumValue>& enumValues)
+EnumDefinition::EnumDefinition(const Symbol& enum_, const my::vector<EnumValue>& enumValues)
         : enum_(enum_), enumValues(enumValues){}
 
 MayFail_<EnumDefinition>::EnumValue::EnumValue(const Symbol& enumerator, const MayFail<Expression_>& enumerate)
         : pair(Pair{enumerator, enumerate}){}
 
-MayFail_<EnumDefinition>::MayFail_(const Symbol& enum_, const std::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>& enumValues)
+MayFail_<EnumDefinition>::MayFail_(const Symbol& enum_, const my::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>& enumValues)
         : enum_(enum_), enumValues(enumValues){}
 
 MayFail_<EnumDefinition>::MayFail_(const EnumDefinition& enumdef) {
     this->enum_ = enumdef.enum_;
-    auto enumValues = std::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>();
+    auto enumValues = my::vector<MayFail<MayFail_<EnumDefinition>::EnumValue>>();
     for (auto enumVal: enumdef.enumValues) {
         if (enumVal.pair) {
             enumValues.push_back(EnumValue{enumVal.pair->enumerator, wrap_expr(enumVal.pair->enumerate)});
@@ -285,7 +286,7 @@ MayFail_<EnumDefinition>::MayFail_(const EnumDefinition& enumdef) {
 
 MayFail_<EnumDefinition>::operator EnumDefinition() const {
     auto enum_ = this->enum_;
-    auto enumValues = std::vector<EnumDefinition::EnumValue>();
+    auto enumValues = my::vector<EnumDefinition::EnumValue>();
     for (auto enumVal: this->enumValues) {
         auto enumVal_ = enumVal.value();
         if (enumVal_.pair) {

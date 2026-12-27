@@ -11,6 +11,7 @@
 
 #include <utils/assert-utils.h>
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #define unless(x) if(!(x))
 
@@ -88,12 +89,12 @@ MayFail<TypeDefinition> consumeTypeDefinition(LV1::Program& prog) {
         SET_MALFORMED_TOKEN_FIELDS(malformed, /*from*/ sentence);
         return malformed;
     }
-    auto programWords = std::vector<ProgramWord>(
+    auto programWords = my::vector<ProgramWord>(
         sentence.programWords.begin() + 2,
         sentence.programWords.end()
     );
 
-    std::vector<Symbol> subtypes;
+    my::vector<Symbol> subtypes;
     for (size_t i = 0; i < programWords.size(); ++i) {
         ASSERT (holds_word(programWords[i]));
         auto word = get_word(programWords[i]);
@@ -127,12 +128,12 @@ MayFail<TypeDefinition> consumeTypeDefinition(LV1::Program& prog) {
 static ProgramSentence consumeSentence(LV1::Program& prog) {
     ASSERT (prog.sentences.size() > 0);
     auto res = prog.sentences[0];
-    prog.sentences = std::vector(
+    prog.sentences = my::vector<ProgramSentence>(
         prog.sentences.begin() + 1,
         prog.sentences.end()
     );
     return res;
 }
 
-TypeDefinition::TypeDefinition(const Symbol& type, const std::vector<Symbol>& subtypes)
+TypeDefinition::TypeDefinition(const Symbol& type, const my::vector<Symbol>& subtypes)
         : type(type), subtypes(subtypes){}

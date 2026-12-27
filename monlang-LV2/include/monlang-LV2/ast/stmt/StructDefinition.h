@@ -4,8 +4,8 @@
 #include <monlang-LV2/ast/expr/Symbol.h>
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
-#include <vector>
 #include <optional>
 
 struct StructDefinition {
@@ -28,7 +28,7 @@ struct StructDefinition {
         Field() = default;
         Field(const Symbol&, const Symbol&);
     };
-    std::vector<Field> fields;
+    my::vector<Field> fields;
 
     size_t _tokenLeadingNewlines = 0;
     size_t _tokenIndentSpaces = 0;
@@ -36,7 +36,7 @@ struct StructDefinition {
     size_t _tokenTrailingNewlines = 0;
     size_t _tokenId = 123456789;
     StructDefinition() = default;
-    StructDefinition(const Symbol&, const std::vector<Field>&);
+    StructDefinition(const Symbol&, const my::vector<Field>&);
 };
 
 #endif // AST_STRUCT_DEFINITION_H

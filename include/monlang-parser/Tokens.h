@@ -6,9 +6,9 @@
 #define TOKENS_H
 
 #include <utils/mystl/mystring.h>
+#include <utils/mystl/myvector.h>
 
 #include <cstdint>
-#include <vector>
 
 using TokenId = size_t;
 
@@ -33,8 +33,8 @@ struct Token {
 
 class Tokens {
   public:
-    std::vector<Token> _vec; // the list of tokens
-    std::vector<Token> traceback; // stack of malformed tokens
+    my::vector<Token> _vec; // the list of tokens
+    my::vector<Token> traceback; // stack of malformed tokens
     
     Token& operator[](TokenId id){return _vec.at(id);}
     const Token& get(TokenId id) const {return _vec.at(id);}

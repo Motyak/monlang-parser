@@ -9,10 +9,11 @@
 #include <monlang-LV1/ast/Word.h>
 
 #include <utils/stub-ctor.h>
+#include <utils/mystl/myvector.h>
 
 template <>
 struct MayFail_<BlockExpression> {
-    std::vector<MayFail<Statement_>> statements;
+    my::vector<MayFail<Statement_>> statements;
 
     bool _stub = false;
     bool _oneline = false;
@@ -22,7 +23,7 @@ struct MayFail_<BlockExpression> {
     bool _dollars = false;
     MayFail_() = default;
     explicit MayFail_(_dummy_stub); // sets _stub to true
-    explicit MayFail_(const std::vector<MayFail<Statement_>>&);
+    explicit MayFail_(const my::vector<MayFail<Statement_>>&);
 
     explicit MayFail_(BlockExpression);
     explicit operator BlockExpression() const;

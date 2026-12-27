@@ -8,9 +8,11 @@
 
 #include <monlang-LV1/ast/Word.h>
 
+#include <utils/mystl/myvector.h>
+
 template <>
 struct MayFail_<Lambda> {
-    std::vector<Symbol> parameters;
+    my::vector<Symbol> parameters;
     std::optional<Symbol> variadicParameter;
     MayFail<MayFail_<LambdaBlock>> body;
 
@@ -18,7 +20,7 @@ struct MayFail_<Lambda> {
     size_t _tokenId = 123456789;
     size_t _groupNesting = 0;
     MayFail_() = default;
-    explicit MayFail_(const std::vector<Symbol>&, const std::optional<Symbol>&, const MayFail<MayFail_<LambdaBlock>>&);
+    explicit MayFail_(const my::vector<Symbol>&, const std::optional<Symbol>&, const MayFail<MayFail_<LambdaBlock>>&);
 
     explicit MayFail_(const Lambda&);
     explicit operator Lambda() const;
